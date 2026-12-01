@@ -1,0 +1,13 @@
+
+> template-foundation@0.1.0 dev
+> next dev --turbopack --hostname 0.0.0.0 --port 4173
+
+▲ Next.js 16.3.4 (Turbopack)
+- Local:         http://localhost:4173
+- Network:       http://0.0.0.0:4173
+✓ Ready in 248ms
+✓ Running next.config.ts took 18ms
+
+ GET / 200 in 212ms (next.js: 117ms, application-code: 96ms)
+ GET / 200 in 26ms (next.js: 2.0ms, application-code: 24ms)
+ GET / 200 in 27ms (next.js: 2ms, application-code: 25ms)

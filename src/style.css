@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap');
+
+:root { font-family: 'DM Sans', sans-serif; color: #1e2533; background: #f7f8fc; font-synthesis: none; --ink: #1e2533; --muted: #7b8495; --line: #e6e9f0; --accent: #6057d8; --accent-light: #eeecff; }
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; background: radial-gradient(circle at 12% 0%, #fff 0, transparent 32rem), #f7f8fc; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+.app-shell { width: min(100% - 40px, 720px); margin: 0 auto; padding: 32px 0 40px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 88px; }
+.brand { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); text-decoration: none; font-weight: 700; letter-spacing: -.04em; font-size: 21px; }
+.brand-mark { display: grid; place-items: center; width: 29px; height: 29px; border-radius: 9px; background: var(--accent); color: #fff; font-size: 16px; box-shadow: 0 5px 15px #6057d840; }
+.date-label, .eyebrow, .keyboard-hint { font-family: 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .08em; font-size: 10px; color: var(--muted); }
+.hero { margin-bottom: 42px; }
+.eyebrow { margin: 0 0 17px; color: var(--accent); font-weight: 500; }
+h1 { font-size: clamp(39px, 8vw, 64px); line-height: 1.03; letter-spacing: -.055em; margin: 0; font-weight: 600; }
+h1 em { color: var(--accent); font-family: 'Playfair Display', serif; font-weight: 500; letter-spacing: -.06em; }
+.hero-copy { color: var(--muted); font-size: 15px; line-height: 1.6; max-width: 390px; margin: 22px 0 0; }
+.todo-card { background: rgba(255,255,255,.92); border: 1px solid #fff; border-radius: 20px; box-shadow: 0 18px 55px #252c4810, 0 2px 5px #252c4808; overflow: hidden; }
+.add-form { display: flex; gap: 10px; padding: 24px; border-bottom: 1px solid var(--line); }
+.add-form input { min-width: 0; flex: 1; border: 1px solid var(--line); border-radius: 11px; padding: 13px 15px; color: var(--ink); outline: none; transition: border .2s, box-shadow .2s; }
+.add-form input::placeholder { color: #a8afbc; }
+.add-form input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light); }
+.add-button { display: inline-flex; align-items: center; gap: 7px; border: 0; border-radius: 11px; background: var(--accent); color: #fff; padding: 0 17px; font-size: 13px; font-weight: 600; transition: transform .2s, background .2s; }
+.add-button:hover { background: #5048c9; transform: translateY(-1px); }
+.add-button span:first-child { font-size: 20px; line-height: 0; font-weight: 400; }
+.list-toolbar { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px 13px; }
+.filters { display: flex; gap: 4px; }
+.filter-button, .clear-button { border: 0; background: transparent; color: var(--muted); padding: 7px 9px; border-radius: 7px; font-size: 12px; }
+.filter-button.is-active { background: var(--accent-light); color: var(--accent); font-weight: 600; }
+.filter-count { font-family: 'DM Mono', monospace; font-size: 10px; margin-left: 3px; opacity: .75; }
+.clear-button { font-size: 11px; padding-right: 0; }
+.clear-button:not(:disabled):hover { color: #cf5264; }
+.clear-button:disabled { opacity: .35; cursor: default; }
+.list-region { padding: 0 24px; min-height: 110px; }
+.todo-list { list-style: none; margin: 0; padding: 0; }
+.todo-item { display: flex; align-items: center; gap: 13px; min-height: 58px; border-top: 1px solid var(--line); animation: appear .25s ease-out; }
+.todo-text { flex: 1; overflow-wrap: anywhere; font-size: 14px; line-height: 1.4; }
+.check-button { display: grid; flex: 0 0 20px; place-items: center; width: 20px; height: 20px; padding: 0; border: 1.5px solid #c9ced9; border-radius: 6px; background: #fff; color: transparent; transition: all .2s; }
+.check-button:hover { border-color: var(--accent); }
+.check-button span { font-size: 13px; transform: scale(0); transition: transform .15s; }
+.is-completed .check-button { background: var(--accent); border-color: var(--accent); color: #fff; }
+.is-completed .check-button span { transform: scale(1); }
+.is-completed .todo-text { color: #a6adba; text-decoration: line-through; text-decoration-color: #c6cbd5; }
+.delete-button { border: 0; background: transparent; color: #c2c7d1; padding: 7px 0 7px 7px; font-size: 20px; line-height: 1; opacity: 0; transition: color .2s, opacity .2s; }
+.todo-item:hover .delete-button, .delete-button:focus { opacity: 1; }
+.delete-button:hover { color: #cf5264; }
+.empty-state { display: grid; place-items: center; text-align: center; padding: 16px 0 24px; }
+.empty-icon { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 10px; border-radius: 13px; background: #f2f1ff; color: var(--accent); font-size: 18px; }
+.empty-state h2 { font-size: 14px; margin: 0 0 5px; }
+.empty-state p { color: var(--muted); font-size: 12px; margin: 0; }
+.card-footer { display: flex; justify-content: space-between; align-items: center; margin: 5px 24px 0; padding: 18px 0 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+kbd { border: 1px solid #dfe2e9; border-radius: 4px; padding: 2px 5px; font-family: inherit; }
+.privacy-note { color: #abb1be; text-align: center; font-size: 11px; margin: 25px 0 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+@keyframes appear { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 520px) { .app-shell { width: min(100% - 28px, 720px); padding-top: 22px; } .topbar { margin-bottom: 64px; } .date-label { font-size: 9px; } .add-form { flex-direction: column; padding: 18px; } .add-button { min-height: 44px; justify-content: center; } .list-toolbar { padding-inline: 18px; } .list-region { padding-inline: 18px; } .card-footer { margin-inline: 18px; } }

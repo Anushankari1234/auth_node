@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A focused, simple task list." />
+    <title>Daymark — Todo list</title>
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">YOUR DAILY COMPASS</p>
+          <h1>Make room for what matters.</h1>
+          <p class="subtitle">A calm place to capture the next right thing.</p>
+        </div>
+        <div class="date-badge" aria-label="Today" id="today-label"></div>
+      </header>
+
+      <section class="todo-card" aria-labelledby="list-heading">
+        <div class="card-topline">
+          <div>
+            <h2 id="list-heading">My tasks</h2>
+            <p id="task-summary" class="task-summary" aria-live="polite">0 tasks left</p>
+          </div>
+          <span class="progress-ring" id="progress-label" aria-label="0 percent complete">0%</span>
+        </div>
+
+        <form class="add-form" id="add-form">
+          <label class="sr-only" for="task-input">New task</label>
+          <input id="task-input" name="task" type="text" maxlength="120" autocomplete="off" placeholder="What needs your attention?" required />
+          <button class="add-button" type="submit"><span aria-hidden="true">+</span> Add task</button>
+        </form>
+
+        <div class="toolbar">
+          <div class="filters" role="group" aria-label="Filter tasks">
+            <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-button" type="button" data-filter="active" aria-pressed="false">Active</button>
+            <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">Completed</button>
+          </div>
+          <button class="text-button" id="clear-completed" type="button">Clear completed</button>
+        </div>
+
+        <div id="empty-state" class="empty-state">
+          <span class="empty-icon" aria-hidden="true">✦</span>
+          <h3>Your list is clear</h3>
+          <p>Add a task above and take the first small step.</p>
+        </div>
+        <ul class="task-list" id="task-list" aria-label="Tasks"></ul>
+      </section>
+      <p class="footer-note"><span aria-hidden="true">⌁</span> Your tasks stay saved on this device.</p>
+    </main>
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>

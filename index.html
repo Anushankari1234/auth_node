@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A focused, local-first todo list for getting things done." />
+    <title>Daymark — Todo list</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <div class="brand-mark" aria-hidden="true">✦</div>
+        <div>
+          <p class="eyebrow">Your daily space</p>
+          <h1>Make room for what matters.</h1>
+          <p class="intro">A simple list for clear thinking and steady progress.</p>
+        </div>
+      </header>
+
+      <section class="todo-card" aria-labelledby="list-heading">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">Today</p>
+            <h2 id="list-heading">My tasks</h2>
+          </div>
+          <span class="task-count" id="task-count" aria-live="polite">0 tasks left</span>
+        </div>
+
+        <form class="add-form" id="add-form">
+          <label class="sr-only" for="new-task">Add a task</label>
+          <input id="new-task" name="task" type="text" maxlength="120" placeholder="What needs doing?" autocomplete="off" required />
+          <button class="primary-button" type="submit"><span aria-hidden="true">+</span> Add task</button>
+        </form>
+
+        <div class="toolbar">
+          <div class="filters" role="group" aria-label="Filter tasks">
+            <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-button" type="button" data-filter="active" aria-pressed="false">Active</button>
+            <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">Completed</button>
+          </div>
+          <button class="text-button" id="clear-completed" type="button">Clear completed</button>
+        </div>
+
+        <div class="list-region">
+          <ul class="task-list" id="task-list" aria-live="polite" aria-relevant="additions removals"></ul>
+          <div class="empty-state" id="empty-state" hidden>
+            <div class="empty-icon" aria-hidden="true">◌</div>
+            <h3 id="empty-title">A clean slate.</h3>
+            <p id="empty-description">Add your first task above and start small.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer-note">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Your tasks stay on this device.</span>
+      </footer>
+    </main>
+  </body>
+</html>

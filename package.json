@@ -1,0 +1,11 @@
+{
+  "name": "calculator-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "build": "node --check app.js && node --check calculator.js && node --check server.js"
+  }
+}
